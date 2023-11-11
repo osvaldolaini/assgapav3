@@ -14,7 +14,8 @@ class CreateCostCentersTable extends Migration
     public function up()
     {
         Schema::create('cost_centers', function (Blueprint $table) {
-            $table->id();$table->string('title')->nullable();
+            $table->id();
+            $table->string('title')->nullable();
             $table->string('slug')->nullable();
             $table->string('color')->nullable();
             $table->string('category')->nullable();
