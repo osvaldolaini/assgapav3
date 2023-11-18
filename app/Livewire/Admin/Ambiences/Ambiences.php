@@ -3,6 +3,7 @@
 namespace App\Livewire\Admin\Ambiences;
 
 use App\Models\Admin\Ambiences\Ambience;
+use App\Models\Admin\Ambiences\AmbienceUnavailability;
 use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
 
@@ -11,6 +12,7 @@ class Ambiences extends Component
     public Ambience $ambience;
     public $breadcrumb_title = 'AMBIENTES';
 
+    public $showModalUnavailability = false;
     public $showJetModal = false;
     public $showModalView = false;
     public $showModalCreate = false;
@@ -32,6 +34,12 @@ class Ambiences extends Component
     public $searchable = 'ambiences.title,ambience_categories.title,capacity'; //Colunas pesquisadas no banco de dados
     public $sort = "ambiences.title,asc"; //Ordenação da tabela se for mais de uma dividir com "|"
     public $paginate = 10; //Qtd de registros por página
+
+    public $title;
+    public $start;
+    public $end;
+    public $ambience_title = '';
+
 
     public function render()
     {
@@ -100,6 +108,7 @@ class Ambiences extends Component
     public function showModalDelete($id)
     {
         $this->showJetModal = true;
+
         if (isset($id)) {
             $this->registerId = $id;
         } else {
@@ -134,6 +143,53 @@ class Ambiences extends Component
     public function openAlert($status, $msg)
     {
         $this->dispatch('openAlert', $status, $msg);
+    }
+
+    //Indisponibilidades
+    public function modalUnavailability($id)
+    {
+        $data = Ambience::where('id', $id)->first();
+        $this->ambience_title = $data->title;
+        $this->reset(
+            'title',
+            'start',
+            'end',
+        );
+
+        if (isset($id)) {
+            $this->registerId = $id;
+        } else {
+            $this->registerId = '';
+        }
+        $this->showModalUnavailability = true;
+    }
+
+    public function store()
+    {
+        $this->rules = [
+            'title' => 'required',
+            'start' => 'required',
+            'end' => 'required',
+        ];
+        $this->validate();
+
+        AmbienceUnavailability::create([
+            'title'          => $this->title,
+            'start'          => $this->start,
+            'end'            => $this->end,
+            'ambience_id'    => $this->registerId,
+            'active'         => 1,
+            'created_by' => Auth::user()->name,
+        ]);
+
+        $this->openAlert('success', 'Registro criado com sucesso.');
+
+        $this->showModalUnavailability = false;
+        $this->reset(
+            'title',
+            'start',
+            'end',
+        );
     }
     //SEARCH PERSONALIZADO
     private function getData()
