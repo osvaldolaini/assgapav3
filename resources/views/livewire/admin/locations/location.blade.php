@@ -102,7 +102,8 @@
                                                      text-gray-500 dark:text-gray-400 flex-nowrap">
 
                                                     @if ($data->active == 2)
-                                                        <div class="py-1 px-3 flex rounded-lg
+                                                        <div
+                                                            class="py-1 px-3 flex rounded-lg
                                                             transition-colors bg-red-500 text-white
                                                             duration-200 whitespace-nowrap items-center justify-center">
                                                             Excluido
@@ -168,54 +169,54 @@
                         <span class="error">{{ $message }}</span>
                     @enderror
             </form>
-</div>
-</x-slot>
 
-<x-slot name="footer">
-    <x-secondary-button wire:click="$toggle('showJetModal')" wire:loading.attr="disabled">
-        Cancelar
-    </x-secondary-button>
+        </x-slot>
 
-    <x-danger-button class="ml-2" wire:click="delete({{ $registerId }})" wire:loading.attr="disabled">
-        Apagar registro
-    </x-danger-button>
-</x-slot>
-</x-confirmation-modal>
+        <x-slot name="footer">
+            <x-secondary-button wire:click="$toggle('showJetModal')" wire:loading.attr="disabled">
+                Cancelar
+            </x-secondary-button>
+
+            <x-danger-button class="ml-2" wire:click="delete({{ $registerId }})" wire:loading.attr="disabled">
+                Apagar registro
+            </x-danger-button>
+        </x-slot>
+    </x-confirmation-modal>
 
 
-{{-- MODAL READ --}}
-<x-dialog-modal wire:model="showModalView">
-    <x-slot name="title">Detalhes</x-slot>
-    <x-slot name="content">
-        <dl class="max-w text-gray-900 divide-y divide-gray-200 dark:text-white dark:divide-gray-700">
-            @if ($detail)
-                @foreach ($detail as $item => $value)
-                    @if ($value)
-                        @if ($item == 'Foto')
-                            <figure class="w-48">
-                                <img class="photo" src="{{ $value }}" alt="Movie" />
-                            </figure>
-                        @else
-                            <div class="flex flex-col pb-1">
-                                <dt class="text-gray-500 md:text-lg dark:text-gray-400">{{ $item }}:</dt>
-                                <dd class="text-lg font-semibold">
-                                    {{ $value }}
-                                </dd>
-                            </div>
+    {{-- MODAL READ --}}
+    <x-dialog-modal wire:model="showModalView">
+        <x-slot name="title">Detalhes</x-slot>
+        <x-slot name="content">
+            <dl class="max-w text-gray-900 divide-y divide-gray-200 dark:text-white dark:divide-gray-700">
+                @if ($detail)
+                    @foreach ($detail as $item => $value)
+                        @if ($value)
+                            @if ($item == 'Foto')
+                                <figure class="w-48">
+                                    <img class="photo" src="{{ $value }}" alt="Movie" />
+                                </figure>
+                            @else
+                                <div class="flex flex-col pb-1">
+                                    <dt class="text-gray-500 md:text-lg dark:text-gray-400">{{ $item }}:</dt>
+                                    <dd class="text-lg font-semibold">
+                                        {{ $value }}
+                                    </dd>
+                                </div>
+                            @endif
                         @endif
-                    @endif
-                @endforeach
-            @endif
-            @if ($logs)
-                {!! $logs !!}
-            @endif
-        </dl>
-    </x-slot>
-    <x-slot name="footer">
-        <x-secondary-button wire:click="$toggle('showModalView')" class="mx-2">
-            Fechar
-        </x-secondary-button>
-    </x-slot>
-</x-dialog-modal>
+                    @endforeach
+                @endif
+                @if ($logs)
+                    {!! $logs !!}
+                @endif
+            </dl>
+        </x-slot>
+        <x-slot name="footer">
+            <x-secondary-button wire:click="$toggle('showModalView')" class="mx-2">
+                Fechar
+            </x-secondary-button>
+        </x-slot>
+    </x-dialog-modal>
 
 </div>
