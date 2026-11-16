@@ -342,6 +342,15 @@
                         <td>Contratante</td>
                         <td>Diretor</td>
                     </tr>
+                    <tr>
+                        <td>&nbsp;</td>
+                        <td>
+                            <div style="width:35%;float:left;border:solid 2px #fff;">
+                                <img style="width:15%;" src="{{ url('storage/logos/assgapa-logo.png') }}">
+                            </div>
+                        </td>
+                    </tr>
+
                 </table>
 
             </div>
