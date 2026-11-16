@@ -150,11 +150,12 @@ class LocationCalendar extends Component
     {
         // dd($location_date);
 
-        $limit = date('Y-m-d', strtotime("+24 month", strtotime(now())));
+        // $limit = date('Y-m-d', strtotime("+24 month", strtotime(now())));Auteração solicitada 
+        $limit = date('Y-m-d', strtotime("+36 month", strtotime(now())));
         $initial = date('Y-m-d',  strtotime($location_date));
         $start = date('Y-m-d');
         if ($initial > $limit) {
-            $this->openAlert('error', 'A data excede o limite de dois ano.');
+            $this->openAlert('error', 'A data excede o limite de três ano.');
             return;
         }
         if ($initial < $start) {
