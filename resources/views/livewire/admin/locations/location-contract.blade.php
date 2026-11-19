@@ -19,6 +19,8 @@
     .pdf-header #about {
         width: 100%;
         font-size: 12pt;
+        margin: 0px;
+        padding: 0px;
     }
 
     .pdf-header #about h6,
@@ -86,7 +88,7 @@
     }
 
     .table-signature {
-        margin-top: 50px;
+        margin-top: 40px;
         font-size: 10pt;
         text-align: center;
         width: 100%;
@@ -108,17 +110,26 @@
         <div class="content-header">
             <div class="pdf-header">
                 <div>
-                    <div style="width:32%;float:left;border:solid thin #fff;">
+                    <div
+                        style="width:32%;float:left;border:solid thin #fff; 
+                        margin-top:0px; margin-bottom:0px;
+                        padding-top: 0px; padding-bottom:0px">
                         @if (isset($location->installments))
-                            <table id="pag" cellspacing="0">
-                                <tr>
+                            <table id="pag" cellspacing="0"
+                                style="margin-top:0px; margin-bottom:0px;
+                        padding-top: 0px; padding-bottom:0px">
+                                <tr
+                                    style="margin-top:0px; margin-bottom:0px;
+                        padding-top: 0px; padding-bottom:0px">
                                     <td>Parcela</td>
                                     <td>Valor</td>
                                     <td>Vencimento</td>
                                     <td>Pago</td>
                                 </tr>
                                 <?php foreach ($location->installments->where('active','!=',3) as $installment) {?>
-                                <tr>
+                                <tr
+                                    style="margin-top:0px; margin-bottom:0px;
+                        padding-top: 0px; padding-bottom:0px">
                                     <td>{{ $installment->title }} </td>
                                     <td>R$ {{ $installment->value }}</td>
                                     <td>
@@ -128,7 +139,9 @@
                                             {{ $installment->installment_maturity_date }}
                                         @endif
                                     </td>
-                                    <td>
+                                    <td
+                                        style="margin-top:0px; margin-bottom:0px;
+                        padding-top: 0px; padding-bottom:0px">
                                         <?php if ($installment->active != '0') {
                                             echo '<b>X</b>';
                                         } ?>
@@ -138,12 +151,21 @@
                             </table>
                         @endif
                     </div>
-                    <div style="width:35%;float:left;border:solid 2px #fff;">
-                        <img style="width:20%;" src="{{ url('storage/logos/assgapa.png') }}">
+                    <div
+                        style="width:35%;float:left;border:solid 2px #fff; 
+                        margin-top:0px; padding-top: 0px;
+                        margin-bottom:0px; padding-bottom: 0px;">
+                        <img style="width:20%; margin-top:0px; margin-bottom:0px;
+                        padding-top: 0px; padding-bottom:0px"
+                            src="{{ url('storage/logos/assgapa.png') }}">
                     </div>
                     @if (isset($contract_number))
-                        <div style="width:20%;float:right;border:solid thin #fff;text-align:right;">
-                            {{ $contract_number }} -</div>
+                        <div
+                            style="width:20%;float:right;border:solid thin #fff;text-align:right; 
+                            margin-top:0px; margin-bottom:0px;
+                            padding-top: 0px; padding-bottom:0px">
+                            {{ $contract_number }}
+                        </div>
                     @endif
                 </div>
                 <div id="about" style="margin-top:0px; padding-top: 0px;">
@@ -153,7 +175,11 @@
                         {{ $config->whatsapp ? ',Whatsapp: ' . $config->whatsapp : '' }}
                     </h6>
                     <h6 style="margin-bottom:0px; padding-bottom: 0px;">Chave PIX - CNPJ {{ $config->cnpj }}</h6>
-                    <h5 style="margin-bottom:0px; padding-bottom: 0px;"><strong>{{ $subtext }}</strong></h5>
+                    <h5
+                        style="margin-bottom:0px; padding-bottom: 0px;
+                    margin-top:0px; padding-top: 0px;">
+                        <strong>{{ $subtext }}</strong>
+                    </h5>
                 </div>
             </div>
         </div>
@@ -324,7 +350,7 @@
                 <div id="clausula">
                     {!! $location->ambiences->contract !!}
                 </div>
-                <table style="margin-top: 25px; width: 100%;">
+                <table style="margin-top: 15px; width: 100%;">
                     <tr>
                         <td style="text-align: right;">Canoas, {{ $today }}.</td>
                     </tr>
@@ -346,7 +372,7 @@
                         <td>&nbsp;</td>
                         <td>
                             <div style="width:35%;float:left;border:solid 2px #fff;">
-                                <img style="width:15%;" src="{{ url('storage/logos/assgapa-logo.png') }}">
+                                <img style="width:10%;" src="{{ url('storage/logos/assgapa-logo.png') }}">
                             </div>
                         </td>
                     </tr>
