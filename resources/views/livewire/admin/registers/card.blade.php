@@ -16,8 +16,8 @@
     }
 
     .cartao {
-        width: 8.5cm;
-        height: 6.4cm;
+        width: 9cm;
+        height: 6cm;
         margin-top: 0px;
         margin-left: 1px;
         margin-right: 1px;
@@ -40,7 +40,7 @@
         margin-top: 0.125cm;
         margin-left: 0.125cm;
         width: 8.875cm;
-        height: 6.275cm;
+        height: 6cm;
         float: left;
     }
 
@@ -51,7 +51,7 @@
         background-image-opacity: 0.3;
         margin-top: 0.125cm;
         margin-left: 0.125cm;
-        width: 8.5cm;
+        width: 8.875cm;
         height: 6.275cm;
         float: left;
     }
