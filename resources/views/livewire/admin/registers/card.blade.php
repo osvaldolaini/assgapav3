@@ -52,7 +52,7 @@
         margin-top: 0.125cm;
         margin-left: 0.125cm;
         width: 8.875cm;
-        height: 6.275cm;
+        height: 6cm;
         float: left;
     }
 
